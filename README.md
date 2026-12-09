@@ -28,11 +28,21 @@ $ infra-audit scan
 
 ## Installation
 
+Requires Go 1.22 or newer.
+
+```bash
+go install github.com/tdiprima/infra-audit/cmd/infra-audit@latest
+```
+
+Or build from source:
+
 ```bash
 git clone https://github.com/tdiprima/infra-audit.git
 cd infra-audit
-pip install -e .
+go build -o infra-audit ./cmd/infra-audit
 ```
+
+The result is a single static binary with no runtime dependencies, so you can copy it to any host. To build for another platform, set `GOOS`/`GOARCH`, e.g. `GOOS=darwin GOARCH=arm64 go build ./cmd/infra-audit`.
 
 ## Usage
 
@@ -52,6 +62,17 @@ Pipe into `jq` for filtering:
 
 ```bash
 infra-audit scan --json | jq '.[] | select(.status != "pass")'
+```
+
+The command exits with status `1` if any check fails, so it can gate a CI job.
+
+Set `INFRA_AUDIT_LOG_LEVEL` (`DEBUG`, `INFO`, `WARNING`, `ERROR`) to see diagnostic logs on stderr.
+
+## Development
+
+```bash
+go test ./...
+go vet ./...
 ```
 
 <br>
