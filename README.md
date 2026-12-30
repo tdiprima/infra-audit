@@ -11,7 +11,7 @@ Linux and macOS servers often drift from security best practices over time. Misc
 ## Example Output
 
 ```
-$ infra-audit scan
+$ ./infra-audit scan
 ✔ SSH root login disabled
 ✔ SSH password authentication disabled
 ✔ Firewall active (ufw)
@@ -34,6 +34,12 @@ Requires Go 1.22 or newer.
 go install github.com/tdiprima/infra-audit/cmd/infra-audit@latest
 ```
 
+> **Note:** With `go install`, run it as `infra-audit scan`, without the `./`. The binary goes in `~/go/bin` by default, so that folder must be in your `PATH`:
+>
+> ```bash
+> export PATH="$PATH:$(go env GOPATH)/bin"
+> ```
+
 Or build from source:
 
 ```bash
@@ -49,19 +55,19 @@ The result is a single static binary with no runtime dependencies, so you can co
 Run all checks:
 
 ```bash
-infra-audit scan
+./infra-audit scan
 ```
 
 Output as JSON for CI/CD pipelines:
 
 ```bash
-infra-audit scan --json
+./infra-audit scan --json
 ```
 
 Pipe into `jq` for filtering:
 
 ```bash
-infra-audit scan --json | jq '.[] | select(.status != "pass")'
+./infra-audit scan --json | jq '.[] | select(.status != "pass")'
 ```
 
 The command exits with status `1` if any check fails, so it can gate a CI job.
